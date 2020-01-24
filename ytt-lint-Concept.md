@@ -1,5 +1,3 @@
-# ytt-lint Concept
-
 I see three possible options:
 
 1. Validating a template using a given `values.yaml`.
@@ -7,7 +5,7 @@ I see three possible options:
 1. Validating only the template trying to infer the data-types.
 
 
-## 1. Validating a template using a given `values.yaml`
+# 1. Validating a template using a given `values.yaml`
 
 IMHO the most boring option.
 
@@ -38,7 +36,7 @@ Example output:
 ERROR: Value "password" is of type "number" but used as "stringData.username" which expects type "string"
 ```
 
-## 2. Generating a schema for `values.yaml` based on a template and a schema for the desired output.
+# 2. Generating a schema for `values.yaml` based on a template and a schema for the desired output.
 
 The resulting schema can then be used to validate a `values.yaml` by the consumer of the ytt template.
 
@@ -81,7 +79,7 @@ Example output:
 In the example a json-schema is generated. Alternatively, one could generate starlark code which validates the parameters.
 
 
-## 3. Validating only the template trying to infer the data-types.
+# 3. Validating only the template trying to infer the data-types.
 
 Example input:
 
@@ -110,7 +108,7 @@ Notice: We have detected `stringData.username` is generated using the binary ope
 This is implemented as a POC.
 
 
-## Comparison
+# Comparison
 
 |            | Validate values.yaml | Generate Schmea |  Validate template                                                 |
 |------------|----------------------|-----------------|--------------------------------------------------------------------|
